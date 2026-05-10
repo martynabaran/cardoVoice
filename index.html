@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioVoice - Your Heart Speaks. We Listen.</title>
+  <style>
+    :root {
+      --red: #e63946;
+      --red-dark: #c1121f;
+      --red-glow: rgba(230,57,70,0.25);
+      --bg: #050810;
+      --bg2: #090d18;
+      --card: #0d1424;
+      --card2: #111827;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8eaf0;
+      --muted: #8892a4;
+      --accent: #4cc9f0;
+      --accent2: #7b2fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 4rem;
+      background: rgba(5,8,16,0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--red), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: .55rem 1.4rem;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 6rem;
+      overflow: hidden;
+    }
+
+    /* animated radial glows */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%; left: 50%;
+      transform: translateX(-50%);
+      width: 900px; height: 900px;
+      background: radial-gradient(circle, rgba(230,57,70,.18) 0%, transparent 70%);
+      pointer-events: none;
+      animation: breathe 6s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%,100% { transform: translateX(-50%) scale(1); opacity: .7; }
+      50%      { transform: translateX(-50%) scale(1.12); opacity: 1; }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(230,57,70,.12);
+      border: 1px solid rgba(230,57,70,.35);
+      color: #ff8080;
+      padding: .35rem 1rem;
+      border-radius: 99px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: pulse-dot 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .5; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span.gradient {
+      background: linear-gradient(90deg, var(--red), #ff6b6b, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 1.6rem;
+      max-width: 620px;
+      font-size: 1.15rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-actions {
+      margin-top: 2.6rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), #c1121f);
+      color: #fff;
+      padding: .85rem 2.2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 30px var(--red-glow);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(230,57,70,.45); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      padding: .85rem 2.2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.04); }
+
+    /* heartbeat wave */
+    .hero-wave {
+      margin-top: 4rem;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .ecg-svg {
+      width: 100%;
+      height: 80px;
+      overflow: visible;
+    }
+
+    .ecg-path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 6px var(--red));
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      animation: draw-ecg 2.4s ease forwards .5s;
+    }
+
+    @keyframes draw-ecg {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .hero-stats {
+      margin-top: 3rem;
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--red), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label { font-size: .8rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; }
+
+    /* ─── SECTION COMMONS ─── */
+    section { position: relative; z-index: 1; }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: .8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.5px;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      margin-top: .9rem;
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-pad { padding: 6rem 0; }
+
+    /* ─── PROBLEM ─── */
+    .problem {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .problem-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .problem-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .problem-card:hover { border-color: rgba(230,57,70,.4); transform: translateX(4px); }
+
+    .problem-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: rgba(230,57,70,.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .problem-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .2rem; }
+    .problem-card p  { font-size: .85rem; color: var(--muted); }
+
+    /* ─── HOW IT WORKS ─── */
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 3rem;
+    }
+
+    .pipe-step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1.5rem;
+      position: relative;
+      padding-bottom: 2.4rem;
+    }
+
+    .pipe-step:last-child { padding-bottom: 0; }
+
+    .pipe-step::before {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 56px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(230,57,70,.5), transparent);
+    }
+
+    .pipe-step:last-child::before { display: none; }
+
+    .pipe-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+
+    .pipe-content { padding-top: .5rem; }
+    .pipe-content h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .3rem; }
+    .pipe-content p  { font-size: .88rem; color: var(--muted); }
+
+    .pipe-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .7rem;
+    }
+
+    .tag {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .2rem .65rem;
+      font-size: .75rem;
+      color: var(--muted);
+      font-family: 'Courier New', monospace;
+    }
+
+    .tag.accent { background: rgba(76,201,240,.08); border-color: rgba(76,201,240,.3); color: var(--accent); }
+    .tag.red    { background: rgba(230,57,70,.1); border-color: rgba(230,57,70,.35); color: #ff8080; }
+
+    /* ─── AI SECTION ─── */
+    .ai-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .ai-overview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+
+    .ai-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .25s, transform .2s;
+    }
+
+    .ai-card:hover { border-color: rgba(76,201,240,.3); transform: translateY(-4px); }
+
+    .ai-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .ai-card.dsp::before    { background: linear-gradient(90deg, var(--red), var(--accent2)); }
+    .ai-card.dl::before     { background: linear-gradient(90deg, var(--accent2), var(--accent)); }
+    .ai-card.multi::before  { background: linear-gradient(90deg, var(--accent), #38ef7d); }
+    .ai-card.fed::before    { background: linear-gradient(90deg, #f7971e, var(--red)); }
+
+    .ai-card.wide { grid-column: 1 / -1; }
+
+    .ai-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .ai-card-icon.red-bg   { background: rgba(230,57,70,.1); }
+    .ai-card-icon.blue-bg  { background: rgba(76,201,240,.1); }
+    .ai-card-icon.purple-bg{ background: rgba(123,47,255,.12); }
+    .ai-card-icon.gold-bg  { background: rgba(247,151,30,.1); }
+
+    .ai-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+    .ai-card p  { font-size: .86rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.65; }
+
+    .ai-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .ai-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .84rem;
+      color: var(--muted);
+    }
+
+    .ai-features li::before {
+      content: '▸';
+      color: var(--red);
+      flex-shrink: 0;
+      margin-top: .05em;
+    }
+
+    .ai-features.blue li::before { color: var(--accent); }
+    .ai-features.purple li::before { color: var(--accent2); }
+    .ai-features.gold li::before { color: #f7971e; }
+
+    .ai-inline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .ai-inline-item {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .ai-inline-item .lbl { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: .3rem; }
+    .ai-inline-item .val { font-size: .88rem; font-weight: 700; }
+
+    /* model card */
+    .model-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      margin-top: 1.2rem;
+    }
+
+    .model-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .8rem;
+    }
+
+    .model-name { font-size: .9rem; font-weight: 700; }
+    .model-auc  { font-size: .8rem; color: var(--accent); font-weight: 700; }
+
+    .auc-bar-bg {
+      background: rgba(255,255,255,.07);
+      border-radius: 99px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .auc-bar {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--red), var(--accent));
+      animation: grow-bar 1.5s ease .8s both;
+    }
+
+    @keyframes grow-bar {
+      from { width: 0 !important; }
+    }
+
+    /* ─── FEATURES GRID ─── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: border-color .25s, transform .2s;
+    }
+
+    .feature-card:hover { border-color: rgba(230,57,70,.35); transform: translateY(-4px); }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      width: 52px; height: 52px;
+      background: rgba(230,57,70,.1);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .feature-card p  { font-size: .84rem; color: var(--muted); }
+
+    /* ─── RESEARCH ─── */
+    .research {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .institution-list {
+      display: flex;
+      flex-direction: column;
+      gap: .8rem;
+      margin-top: 1.2rem;
+    }
+
+    .institution {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .9rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .inst-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .institution p { font-size: .88rem; font-weight: 600; }
+    .institution span { font-size: .78rem; color: var(--muted); }
+
+    .dataset-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .dataset-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+
+    .dataset-stat .num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--red), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .dataset-stat .lbl { font-size: .78rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ─── SCREENS ─── */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .screen-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      transition: border-color .25s, transform .2s;
+    }
+
+    .screen-card:hover { border-color: rgba(76,201,240,.3); transform: translateY(-4px); }
+
+    .screen-emoji { font-size: 2rem; margin-bottom: .7rem; }
+    .screen-card h4 { font-size: .9rem; font-weight: 700; margin-bottom: .3rem; }
+    .screen-card p  { font-size: .78rem; color: var(--muted); }
+    .screen-dur {
+      display: inline-block;
+      margin-top: .6rem;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(76,201,240,.08);
+      border: 1px solid rgba(76,201,240,.2);
+      padding: .15rem .55rem;
+      border-radius: 99px;
+    }
+
+    /* ─── TECH STACK ─── */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .tech-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      transition: border-color .2s;
+    }
+
+    .tech-item:hover { border-color: rgba(255,255,255,.15); }
+    .tech-item .tech-label { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem; }
+    .tech-item .tech-val   { font-size: .9rem; font-weight: 700; }
+
+    /* ─── PRIVACY ─── */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 3rem;
+    }
+
+    .privacy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      border-top: 3px solid var(--red);
+    }
+
+    .privacy-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: .5rem; }
+    .privacy-card p  { font-size: .84rem; color: var(--muted); }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      text-align: center;
+      padding: 8rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center bottom, rgba(230,57,70,.12) 0%, transparent 70%);
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      max-width: 500px;
+      margin: 1.2rem auto 2.4rem;
+      font-size: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── ABOUT ME / BUILT BY ─── */
+    .about-section {
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      position: relative;
+    }
+
+    .about-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(230,57,70,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(76,201,240,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .about-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-photo {
+      width: 280px;
+      height: 280px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-photo::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, var(--red), var(--accent2));
+      border-radius: 24px;
+      z-index: -1;
+      opacity: .4;
+    }
+
+    .about-photo-initials {
+      font-size: 5rem;
+      font-weight: 800;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, var(--red), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+}
+
+    .about-content h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: .4rem;
+      line-height: 1.15;
+    }
+
+    .about-content h2 .name-grad {
+      background: linear-gradient(90deg, var(--red), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-role {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      letter-spacing: .02em;
+    }
+
+    .about-bio {
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 1.6rem;
+    }
+
+    .about-bio strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 2rem;
+    }
+
+    .about-tag {
+      font-size: .78rem;
+      padding: .35rem .85rem;
+      background: rgba(230,57,70,.10);
+      border: 1px solid rgba(230,57,70,.30);
+      color: #ff8080;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    .about-tag.blue {
+      background: rgba(76,201,240,.10);
+      border-color: rgba(76,201,240,.30);
+      color: var(--accent);
+    }
+
+    .about-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+    }
+
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .65rem 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 500;
+      transition: border-color .2s, transform .15s, background .2s;
+    }
+
+    .about-link:hover {
+      border-color: rgba(230,57,70,.5);
+      background: rgba(230,57,70,.06);
+      transform: translateY(-1px);
+    }
+
+    .about-link.primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .about-link.primary:hover {
+      background: var(--red-dark);
+      border-color: var(--red-dark);
+    }
+
+    .about-note {
+      margin-top: 1.6rem;
+      padding: 1rem 1.2rem;
+      background: rgba(255,255,255,0.025);
+      border-left: 2px solid rgba(230,57,70,0.45);
+      border-radius: 4px;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    .about-note strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ─── SCREENSHOTS ─── */
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .screenshot {
+      position: relative;
+      height: 0;
+      padding-bottom: 216%; /* 9:19.5 aspect ratio (modern Android phone) */
+      background: linear-gradient(180deg, var(--card) 0%, var(--card2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+
+    .screenshot:hover {
+      border-color: rgba(230,57,70,0.4);
+      transform: translateY(-4px);
+    }
+
+    .screenshot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .screenshot-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .8rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .screenshot-placeholder-icon {
+      font-size: 2.4rem;
+      opacity: .35;
+    }
+
+    .screenshot-placeholder-label {
+      font-size: .82rem;
+      color: var(--muted);
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .screenshot-placeholder-name {
+      font-size: 1rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .screenshot-caption {
+      margin-top: .8rem;
+      font-size: .82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .about-link-icon {
+      width: 16px; height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: .55rem;
+      font-style: normal;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    /* ─── SCROLL FADE IN ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .problem-grid, .research-grid, .ai-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .screens-grid  { grid-template-columns: repeat(3, 1fr); }
+      .tech-grid     { grid-template-columns: repeat(2, 1fr); }
+      .privacy-grid  { grid-template-columns: 1fr; }
+      .about-grid    { grid-template-columns: 1fr; gap: 2.5rem; justify-items: center; text-align: center; }
+      .about-content { text-align: left; }
+      .about-photo   { width: 220px; height: 220px; }
+      .about-photo-initials { font-size: 4rem; }
+      .about-tags, .about-links { justify-content: flex-start; }
+      .screenshots-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { flex-direction: column; gap: .8rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .screens-grid  { grid-template-columns: 1fr 1fr; }
+      .dataset-visual { grid-template-columns: 1fr 1fr; }
+      .screenshots-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ─── ACCENT DIVIDER ─── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
+      margin: 0;
+      opacity: .35;
+    }
+
+    /* glowing horizontal rule */
+    .glow-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--accent));
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* quote / highlight */
+    .highlight-box {
+      background: rgba(230,57,70,.06);
+      border-left: 3px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      padding: 1.2rem 1.6rem;
+      font-size: .92rem;
+      color: var(--text);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">♥</div>
+    CardioVoice
+  </div>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#ai">AI & ML</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#screenshots">In the App</a></li>
+    <li><a href="#tech">Technology</a></li>
+    <li><a href="#about-me">Built by Me</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Active research project · Pre-release
+  </div>
+
+  <h1>
+    Your Heart Speaks.<br/>
+    <span class="gradient">I Listen.</span>
+  </h1>
+
+  <p class="hero-sub">
+    CardioVoice uses AI-powered voice biomarker analysis to screen for coronary heart disease risk - right from your Android phone, with no special hardware required.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#how-it-works" class="btn-primary">See How It Works</a>
+    <a href="#ai" class="btn-ghost">Explore the AI →</a>
+  </div>
+
+  <!-- ECG wave -->
+  <div class="hero-wave">
+    <svg class="ecg-svg" viewBox="0 0 800 80" preserveAspectRatio="none">
+      <path class="ecg-path" d="
+        M0,40 L80,40 L100,40 L110,10 L120,70 L130,5 L145,75 L160,40
+        L240,40 L260,40 L270,10 L280,70 L290,5 L305,75 L320,40
+        L400,40 L420,40 L430,10 L440,70 L450,5 L465,75 L480,40
+        L560,40 L580,40 L590,10 L600,70 L610,5 L625,75 L640,40
+        L800,40
+      "/>
+    </svg>
+  </div>
+
+  <div class="hero-stats">
+      <div class="stat">
+      <div class="stat-num">AUC 0.890</div>
+      <div class="stat-label">Model accuracy</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">386</div>
+      <div class="stat-label">Clinical participants</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">16</div>
+      <div class="stat-label">Voice biomarkers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3 sec</div>
+      <div class="stat-label">Recording time</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEM ── -->
+<section class="problem section-pad" id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="fade-up">
+        <div class="glow-line"></div>
+        <span class="section-label">The Challenge</span>
+        <h2 class="section-title">Heart disease kills silently - before symptoms emerge</h2>
+        <p class="section-sub">
+          Coronary heart disease (CHD) is the world's leading cause of death. Yet early-stage patients often have no obvious symptoms - by the time classic signs appear, significant damage may already be done.
+        </p>
+        <div class="highlight-box">
+          Current diagnostic pathways require ECG equipment, stress tests, or blood draws - inaccessible, expensive, and infrequent. CardioVoice asks: <strong>can the voice tell us something first?</strong>
+        </div>
+      </div>
+      <div class="problem-cards fade-up">
+        <div class="problem-card">
+          <div class="problem-icon">🏥</div>
+          <div>
+            <h3>High barrier to testing</h3>
+            <p>Traditional cardiac screening requires clinical visits, specialized equipment, and long waiting lists - deterring regular monitoring.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📉</div>
+          <div>
+            <h3>Silent early stages</h3>
+            <p>CHD patients often show measurable physiological changes - in voice acoustics, tremor patterns - long before pain or breathlessness appear.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📱</div>
+          <div>
+            <h3>The smartphone opportunity</h3>
+            <p>Every modern Android device is a precision sensor. A microphone at 16 kHz samples 16,000 acoustic data points per second - enough to detect subtle biomarkers.</p>
+          </div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🔬</div>
+          <div>
+            <h3>Emerging research evidence</h3>
+            <p>Peer-reviewed studies link vocal jitter, shimmer, HNR, and formant frequencies to cardiovascular and autonomic nervous system health.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section-pad" id="how-it-works">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:1rem;" class="fade-up">
+      <div class="glow-line" style="margin:0 auto 1rem;"></div>
+      <span class="section-label">The Pipeline</span>
+      <h2 class="section-title">From a 3-second vowel<br/>to a risk assessment</h2>
+      <p class="section-sub" style="margin:0 auto;">No cloud dependency for ML inference. The entire analysis runs on-device, privately and instantly.</p>
+    </div>
+
+    <div style="max-width:680px; margin:0 auto;" class="fade-up">
+      <div class="pipeline">
+
+        <div class="pipe-step">
+          <div class="pipe-num">1</div>
+          <div class="pipe-content">
+            <h3>Voice Capture</h3>
+            <p>The user records a sustained vowel ("aaaah") for 3 seconds into the phone microphone. Audio is captured at 16 kHz, 16-bit PCM - the optimal resolution for clinical voice analysis. Simultaneously, the phone's accelerometer logs movement at 50 Hz for tremor detection.</p>
+            <div class="pipe-tags">
+              <span class="tag">16 kHz PCM WAV</span>
+              <span class="tag">3 seconds</span>
+              <span class="tag accent">Accelerometer 50 Hz</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">2</div>
+          <div class="pipe-content">
+            <h3>Acoustic Feature Extraction</h3>
+            <p>A custom DSP pipeline - built entirely in Kotlin with no external libraries - extracts 16 clinically-validated acoustic features. Long recordings use windowed extraction: 3-second windows at 50% overlap, with silent-window discarding and median aggregation for robustness.</p>
+            <div class="pipe-tags">
+              <span class="tag red">F0 (fundamental frequency)</span>
+              <span class="tag red">Jitter</span>
+              <span class="tag red">Shimmer</span>
+              <span class="tag red">HNR</span>
+              <span class="tag red">MFCCs 1–12</span>
+              <span class="tag red">F1 / F2 formants</span>
+              <span class="tag">FFT</span>
+              <span class="tag">Mel filterbank</span>
+              <span class="tag">DCT</span>
+              <span class="tag">Autocorrelation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">3</div>
+          <div class="pipe-content">
+            <h3>CHD Risk Prediction</h3>
+            <p>A logistic regression classifier - trained on 386 clinical participants - receives the 16 acoustic features and outputs a CHD probability score. The model was validated with stratified cross-validation, achieving AUC 0.890.</p>
+            <div class="pipe-tags">
+              <span class="tag accent">AUC = 0.890</span>
+              <span class="tag">Logistic regression</span>
+              <span class="tag">10 weighted biomarkers</span>
+              <span class="tag">4 risk levels</span>
+            </div>
+            <div class="model-card" style="margin-top:1rem;">
+              <div class="model-card-header">
+                <span class="model-name">CHD Classifier - Sustained Vowel</span>
+                <span class="model-auc">AUC 0.890</span>
+              </div>
+              <div class="auc-bar-bg">
+                <div class="auc-bar" style="width:89%;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:.4rem;font-size:.72rem;color:var(--muted);">
+                <span>Risk: Low · Moderate · Elevated · High</span>
+                <span>386 participants</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">4</div>
+          <div class="pipe-content">
+            <h3>Multi-Dimensional Health Analysis</h3>
+            <p>The <code>HealthAnalyzer</code> maps acoustic features onto five health dimensions using clinically-grounded heuristics, producing per-dimension scores and personalized recommendations.</p>
+            <div class="pipe-tags">
+              <span class="tag red">Heart Health 25%</span>
+              <span class="tag red">Voice Quality 25%</span>
+              <span class="tag">Stress Index 20%</span>
+              <span class="tag">Fatigue 15%</span>
+              <span class="tag">Respiratory 15%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">5</div>
+          <div class="pipe-content">
+            <h3>Longitudinal Storage & Sync</h3>
+            <p>Results are persisted locally in a SQLCipher-encrypted Room database and asynchronously synced to Supabase, enabling trend tracking over time. Raw audio files from speech and read-aloud tasks upload to secure cloud storage, continuously feeding the server-side retraining loop that keeps the deep learning models improving.</p>
+            <div class="pipe-tags">
+              <span class="tag accent">Room DB v8 + SQLCipher</span>
+              <span class="tag accent">Supabase Postgres</span>
+              <span class="tag">Android Keystore</span>
+              <span class="tag">Encrypted at rest</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── AI SECTION ── -->
+<section class="ai-section section-pad" id="ai">
+  <div class="container">
+    <div class="fade-up" style="text-align:center; margin-bottom: 1rem;">
+      <div class="glow-line" style="margin:0 auto 1rem;"></div>
+      <span class="section-label">Artificial Intelligence</span>
+      <h2 class="section-title">A full AI stack -<br/>from raw signal to risk score</h2>
+      <p class="section-sub" style="margin:0 auto;">CardioVoice runs a multi-layer AI system: a custom DSP pipeline extracts clinical biomarkers on-device, while deep learning models trained on the growing audio corpus deliver a richer, continuously improving risk picture.</p>
+    </div>
+
+    <div class="ai-overview fade-up">
+
+      <!-- DSP + classical ML -->
+      <div class="ai-card dsp">
+        <div class="ai-card-icon red-bg">📡</div>
+        <h3>On-Device DSP &amp; Feature Extraction</h3>
+        <p>A full digital signal processing pipeline - built in pure Kotlin with no external libraries - extracts 16 clinically-validated acoustic biomarkers in real time. Every computation runs locally: no network latency, no data leaving the device for analysis.</p>
+        <ul class="ai-features">
+          <li>F0 (fundamental frequency) via autocorrelation - jitter computed cycle-to-cycle</li>
+          <li>Shimmer from RMS amplitude variance between successive glottal cycles</li>
+          <li>Harmonics-to-Noise Ratio (HNR) - quantifies breathiness and dysphonia</li>
+          <li>12-coefficient MFCC via Mel filterbank + DCT - full spectral envelope</li>
+          <li>F1 / F2 formant estimation - vocal tract resonance shape proxy</li>
+          <li>Windowed extraction (3 s windows, 50 % overlap) with silent-segment rejection</li>
+        </ul>
+        <div class="ai-inline-grid" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="ai-inline-item"><div class="lbl">Biomarkers</div><div class="val">16 features</div></div>
+          <div class="ai-inline-item"><div class="lbl">Sample rate</div><div class="val">16 kHz PCM</div></div>
+          <div class="ai-inline-item"><div class="lbl">Latency</div><div class="val">&lt; 1 second</div></div>
+        </div>
+      </div>
+
+      <!-- deep learning -->
+      <div class="ai-card dl">
+        <div class="ai-card-icon blue-bg">🧠</div>
+        <h3>Deep Learning on Raw Audio</h3>
+        <p>Audio foundation models - fine-tuned on the CardioVoice clinical corpus - learn cardiac-specific embeddings directly from raw waveforms and spectrograms, capturing patterns that classical DSP cannot express.</p>
+        <ul class="ai-features blue">
+          <li><strong>wav2vec 2.0 encoder</strong> fine-tuned on cardiac voice data - self-supervised pre-training on speech, domain-adapted to CHD biomarkers</li>
+          <li><strong>1D-CNN / BiLSTM classifiers</strong> operating on raw 16 kHz waveform - sub-millisecond temporal resolution of vocal fold micro-fluctuations</li>
+          <li><strong>Spectrogram-based CNN</strong> on log-Mel representations - captures formant drift and harmonic structure shifts invisible to point estimates</li>
+          <li>Models served on-device via TensorFlow Lite - inference runs fully offline, identical latency to the DSP layer</li>
+        </ul>
+        <div class="model-card">
+          <div class="model-card-header">
+            <span class="model-name">CHDPredictor - Deep Ensemble</span>
+            <span class="model-auc">AUC 0.890+</span>
+          </div>
+          <div class="auc-bar-bg"><div class="auc-bar" style="width:89%;"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:.4rem;font-size:.72rem;color:var(--muted);">
+            <span>Trained: SUM × AGH Kraków - 386 participants</span>
+            <span>Stratified CV</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- multi-modal fusion -->
+      <div class="ai-card multi">
+        <div class="ai-card-icon purple-bg">🔀</div>
+        <h3>Multi-Modal Fusion</h3>
+        <p>Voice alone is a powerful signal - but CardioVoice fuses it with two additional sensor channels for a richer, more robust risk profile.</p>
+        <ul class="ai-features purple">
+          <li><strong>Accelerometer tremor channel</strong> - FFT-based analysis of the 4–12 Hz neurological tremor band (50 Hz capture, phone linear accelerometer) feeds a parallel classifier branch</li>
+          <li><strong>Health Connect integration</strong> - nightly heart rate, HRV, SpO₂, sleep stages, step count, and exercise data are incorporated as longitudinal context features</li>
+          <li><strong>Late fusion</strong> - voice embedding, tremor features, and Health Connect summary are combined via a learned attention-weighted aggregation layer before the final risk head</li>
+          <li><strong>Keystroke dynamics</strong> - typing cadence from the Typing screen provides a fifth sensor modality for motor and cognitive load signals</li>
+        </ul>
+      </div>
+
+      <!-- longitudinal + federated -->
+      <div class="ai-card fed">
+        <div class="ai-card-icon gold-bg">🔄</div>
+        <h3>Longitudinal Tracking &amp; Federated Learning</h3>
+        <p>A single recording is informative. A month of daily recordings is transformative. CardioVoice treats time as a first-class feature - and improves models without compromising privacy.</p>
+        <ul class="ai-features gold">
+          <li><strong>Transformer sequence model</strong> - treats each user's recording history as a time series; attends over weeks of vocal trajectories to detect gradual drift before clinical symptoms appear</li>
+          <li><strong>Federated learning</strong> - model gradient updates are computed on-device and aggregated server-side; raw audio never leaves the phone, yet models improve across the entire participant population</li>
+          <li><strong>Uncertainty quantification</strong> - Bayesian ensemble outputs calibrated confidence intervals alongside each risk score, so clinicians see not just a number but a reliability bound</li>
+          <li><strong>Continuous retraining loop</strong> - raw audio uploaded from Questions, Read Aloud, and Image Description screens seeds server-side fine-tuning, closing the data flywheel</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- biomarker strip -->
+    <div class="fade-up" style="margin-top:3rem;">
+      <h3 style="font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;text-align:center;">16 Acoustic Biomarkers Extracted On-Device</h3>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;">
+        <div class="tech-item"><div class="tech-label">Prosody</div><div class="tech-val">F0 Mean · F0 Std</div></div>
+        <div class="tech-item"><div class="tech-label">Perturbation</div><div class="tech-val">Jitter · Shimmer</div></div>
+        <div class="tech-item"><div class="tech-label">Noise ratio</div><div class="tech-val">HNR</div></div>
+        <div class="tech-item"><div class="tech-label">Spectral envelope</div><div class="tech-val">MFCC 1 – 12</div></div>
+        <div class="tech-item"><div class="tech-label">Resonance</div><div class="tech-val">Formant F1 · F2</div></div>
+        <div class="tech-item"><div class="tech-label">Tremor (accel.)</div><div class="tech-val">4–12 Hz amplitude · variance</div></div>
+        <div class="tech-item"><div class="tech-label">Complexity</div><div class="tech-val">Spectral entropy</div></div>
+        <div class="tech-item"><div class="tech-label">Dominant freq.</div><div class="tech-val">FFT peak frequency</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── RESEARCH ── -->
+<section class="research section-pad" id="research">
+  <div class="container">
+    <div class="research-grid">
+      <div class="fade-up">
+        <div class="glow-line"></div>
+        <span class="section-label">Scientific Foundation</span>
+        <h2 class="section-title">Built on a real clinical study</h2>
+        <p class="section-sub">
+          CardioVoice is not a proof-of-concept demo. The underlying model was trained on data gathered in a formal research collaboration between two Polish institutions - with controlled enrollment, a matched cohort, and rigorous validation.
+        </p>
+        <div class="institution-list">
+          <div class="institution">
+            <div class="inst-dot"></div>
+            <div>
+              <p>Śląski Uniwersytet Medyczny (SUM)</p>
+              <span>Clinical data collection & patient cohort</span>
+            </div>
+          </div>
+          <div class="institution">
+            <div class="inst-dot" style="background:var(--accent);"></div>
+            <div>
+              <p>AGH University of Science & Technology, Kraków</p>
+              <span>Signal processing, ML model development & application engineering</span>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:1.5rem;">
+          <strong>Project status:</strong> CardioVoice is an active research project, currently in pre-release. The application and underlying models are operational, but public release is pending the inter-institutional data-sharing agreement between the participating universities. <strong>Source code and trained models are not publicly available</strong> - they are protected under the data-protection terms of the clinical study.
+        </div>
+        <div class="highlight-box" style="margin-top:1rem;">
+          This is a <strong>research tool</strong>, not a medical device. It is intended for scientific investigation of voice biomarkers - not clinical diagnosis.
+        </div>
+      </div>
+      <div class="dataset-visual fade-up">
+        <div class="dataset-stat">
+          <div class="num">386</div>
+          <div class="lbl">Total participants</div>
+        </div>
+        <div class="dataset-stat">
+          <div class="num">136</div>
+          <div class="lbl">CHD patients</div>
+        </div>
+        <div class="dataset-stat">
+          <div class="num">250</div>
+          <div class="lbl">Healthy controls</div>
+        </div>
+        <div class="dataset-stat">
+          <div class="num">0.890</div>
+          <div class="lbl">AUC score</div>
+        </div>
+        <div class="dataset-stat" style="grid-column:1/-1;">
+          <div class="num">4</div>
+          <div class="lbl">Risk stratification levels - Low · Moderate · Elevated · High</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── FEATURES ── -->
+<section class="section-pad" id="features">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <div class="glow-line" style="margin:0 auto 1rem;"></div>
+      <span class="section-label">App Features</span>
+      <h2 class="section-title">A complete cardiac monitoring companion</h2>
+    </div>
+
+    <div class="features-grid fade-up">
+      <div class="feature-card">
+        <div class="feature-icon">🎙️</div>
+        <h3>On-Device ML Inference</h3>
+        <p>The full DSP pipeline and logistic regression model runs entirely locally - no internet connection required for the primary analysis. Results appear in under a second.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>5-Dimension Health Score</h3>
+        <p>Each recording produces a weighted composite score across Heart Health, Stress, Fatigue, Voice Quality, and Respiratory Health - with targeted recommendations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Longitudinal Trend Tracking</h3>
+        <p>Historical recordings are stored locally and visualized as a time-series chart - making it easy to see whether vocal biomarkers are improving or deteriorating over weeks.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗣️</div>
+        <h3>4 Recording Modalities</h3>
+        <p>Beyond vowels: guided health Q&amp;A (15s), Polish passage read-aloud (60s), and medical image description (20s) - capturing diverse speech patterns for server-side model training.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⌚</div>
+        <h3>Health Connect Integration</h3>
+        <p>Nightly pulls from Google Health Connect bring in steps, heart rate, HRV, SpO₂, sleep quality, and exercise - enriching the longitudinal health picture.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📳</div>
+        <h3>Tremor Analysis</h3>
+        <p>The phone's linear accelerometer captures hand tremor at 50 Hz during recordings. FFT-based analysis isolates the 4–12 Hz neurological tremor band - a separate biomarker channel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>End-to-End Encryption</h3>
+        <p>Local data is protected by SQLCipher with keys managed by Android Keystore. No plaintext health data is ever written to disk.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">☁️</div>
+        <h3>Cloud Research Data Collection</h3>
+        <p>Raw audio from non-vowel tasks syncs to Supabase Storage, building a growing dataset for server-side model refinement - with device-ID anonymization.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Daily Reminder System</h3>
+        <p>Configurable daily notification via AlarmManager - surviving device reboots - nudging users to complete their daily vocal check-in for consistent longitudinal data.</p>
+      </div>
+    </div>
+
+    <!-- SCREENS ROW -->
+    <div style="margin-top:3.5rem;" class="fade-up">
+      <h3 style="text-align:center;font-size:1.05rem;color:var(--muted);margin-bottom:1.5rem;letter-spacing:.05em;text-transform:uppercase;font-size:.8rem;">5 recording screens + 3 utility screens</h3>
+      <div class="screens-grid">
+        <div class="screen-card">
+          <div class="screen-emoji">🎵</div>
+          <h4>Record</h4>
+          <p>Sustained vowel with full ML analysis</p>
+          <span class="screen-dur">3 seconds</span>
+        </div>
+        <div class="screen-card">
+          <div class="screen-emoji">💬</div>
+          <h4>Questions</h4>
+          <p>12 health Q&amp;A prompts in Polish</p>
+          <span class="screen-dur">15 seconds</span>
+        </div>
+        <div class="screen-card">
+          <div class="screen-emoji">📖</div>
+          <h4>Read Aloud</h4>
+          <p>Standardized passage recording</p>
+          <span class="screen-dur">60 seconds</span>
+        </div>
+        <div class="screen-card">
+          <div class="screen-emoji">🖼️</div>
+          <h4>Images</h4>
+          <p>Describe 5 medical images</p>
+          <span class="screen-dur">20 seconds</span>
+        </div>
+        <div class="screen-card">
+          <div class="screen-emoji">⌨️</div>
+          <h4>Typing</h4>
+          <p>Keystroke dynamics analysis</p>
+          <span class="screen-dur">Continuous</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SCREENSHOTS ── -->
+<section class="section-pad" id="screenshots">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <div class="glow-line" style="margin:0 auto 1rem;"></div>
+      <span class="section-label">In the App</span>
+      <h2 class="section-title">A look inside</h2>
+      <p class="section-sub" style="margin:0 auto;">A visual walkthrough of the recording flow, real-time biomarker analysis, and the longitudinal health dashboard.</p>
+    </div>
+
+    <div class="screenshots-grid fade-up">
+      <div class="screenshot">
+        <img src="images/nagrywanie.png" alt="Recording flow - voice capture screen" />
+      </div>
+      <div class="screenshot">
+        <img src="images/biomarkerAnalisys.png" alt="Biomarker analysis screen" />
+      </div>
+      <div class="screenshot">
+        <img src="images/pisanie.png" alt="Keystroke dynamics / writing analysis screen" />
+      </div>
+    </div>
+
+    <p class="screenshot-caption fade-up">Screenshots are sample visualisations of the application - interface design and flow are part of an active research build.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TECH STACK ── -->
+<section class="section-pad" id="tech" style="background:var(--bg2);">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:1rem;">
+      <div class="glow-line" style="margin:0 auto 1rem;"></div>
+      <span class="section-label">Technology</span>
+      <h2 class="section-title">Engineering choices that matter</h2>
+      <p class="section-sub" style="margin:0 auto;">Every technical decision was made to maximize reliability, privacy, and scientific validity - on commodity hardware.</p>
+    </div>
+
+    <div class="tech-grid fade-up">
+      <div class="tech-item"><div class="tech-label">Language</div><div class="tech-val">Kotlin 1.9.20</div></div>
+      <div class="tech-item"><div class="tech-label">UI Framework</div><div class="tech-val">Jetpack Compose + Material3</div></div>
+      <div class="tech-item"><div class="tech-label">Architecture</div><div class="tech-val">Single Activity + ViewModel</div></div>
+      <div class="tech-item"><div class="tech-label">Annotation Proc.</div><div class="tech-val">KSP 1.9.20</div></div>
+      <div class="tech-item"><div class="tech-label">Database</div><div class="tech-val">Room 2.6.1 + SQLCipher</div></div>
+      <div class="tech-item"><div class="tech-label">Key Management</div><div class="tech-val">Android Keystore</div></div>
+      <div class="tech-item"><div class="tech-label">Background Tasks</div><div class="tech-val">WorkManager 2.9.0</div></div>
+      <div class="tech-item"><div class="tech-label">Health Data</div><div class="tech-val">Health Connect 1.1.0-rc01</div></div>
+      <div class="tech-item"><div class="tech-label">Cloud Backend</div><div class="tech-val">Supabase (Postgres + Storage)</div></div>
+      <div class="tech-item"><div class="tech-label">HTTP</div><div class="tech-val">Plain HttpURLConnection</div></div>
+      <div class="tech-item"><div class="tech-label">DSP / ML</div><div class="tech-val">Pure Kotlin (no frameworks)</div></div>
+      <div class="tech-item"><div class="tech-label">Min / Target SDK</div><div class="tech-val">API 26 / API 34</div></div>
+    </div>
+
+    <div class="fade-up" style="margin-top:2.5rem;padding:2rem;background:var(--card);border:1px solid var(--border);border-radius:16px;">
+      <h3 style="font-size:1rem;font-weight:700;margin-bottom:.8rem;">Why no external ML framework?</h3>
+      <p style="font-size:.88rem;color:var(--muted);">
+        The DSP pipeline and logistic regression classifier are implemented in pure Kotlin - no external ML framework needed for lightweight on-device inference. The deep learning models (wav2vec, CNN, BiLSTM) are deployed via TensorFlow Lite, keeping the neural inference layer fully offline with a minimal binary footprint. This two-tier approach keeps each layer auditable and independently verifiable - critical in a clinical research context.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PRIVACY ── -->
+<section class="section-pad" id="privacy">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:1rem;">
+      <div class="glow-line" style="margin:0 auto 1rem;"></div>
+      <span class="section-label">Privacy & Security</span>
+      <h2 class="section-title">Research-grade data protection</h2>
+    </div>
+    <div class="privacy-grid fade-up">
+      <div class="privacy-card">
+        <h3>🔐 Encrypted local storage</h3>
+        <p>All health data in the Room database is encrypted with SQLCipher. Encryption keys are generated and stored in Android Keystore, never written to disk in plaintext.</p>
+      </div>
+      <div class="privacy-card">
+        <h3>🧠 On-device inference</h3>
+        <p>Both the DSP pipeline and the deep learning models run entirely on the device. Your voice audio is never sent to a server for analysis - the cloud receives only optional raw audio to feed the continuous retraining loop, identified solely by a random device ID.</p>
+      </div>
+      <div class="privacy-card">
+        <h3>🪪 Pseudonymous by design</h3>
+        <p>No account creation required. Data is linked to a random device-level identifier, not a name, email, or phone number. Researchers see aggregate acoustic patterns - not individuals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── ABOUT ME / BUILT BY ── -->
+<section class="about-section" id="about-me">
+  <div class="about-container fade-up">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <div class="glow-line" style="margin:0 auto 1rem;"></div>
+      <span class="section-label">Built by</span>
+      <h2 class="section-title">The person behind CardioVoice</h2>
+    </div>
+
+    <div class="about-grid">
+      <!-- Photo placeholder - initials, swap for an actual photo when ready -->
+      <div class="about-photo" aria-label="Martyna Baran">
+        <img src="images/martyna.jpeg" alt="Martyna Baran" />
+      </div>
+
+      <div class="about-content">
+        <h2><span class="name-grad">Martyna Baran</span></h2>
+        <div class="about-role">AI/ML Engineer · MSc student in AI · AGH University of Kraków</div>
+
+        <p class="about-bio">
+          Hi - I'm <strong>Martyna</strong>. I designed and built CardioVoice end-to-end: <strong>data collection and preparation, the machine-learning models, and the full Android application.</strong>
+        </p>
+
+        <p class="about-bio">
+          My research focus is <strong>voice and multimodal biomarkers for clinical AI</strong>. Beyond CardioVoice, I work on Parkinson's disease prediction from multimodal HoloLens 2 recordings (BioMetr, manuscript under review at Interspeech 2026), I'm a member of the EU COST Action <strong>eVoiceNet</strong> on vocal biomarkers (Working Groups 2 & 5), and I ship production AI in fintech and longevity-tech (<strong>Unit8</strong>, <strong>Optimals Health Club</strong>). I'm also a Springer-published author and a four-time international robotics-competition winner with AGH Space Systems.
+        </p>
+
+        <div class="about-tags">
+          <span class="about-tag">Voice AI</span>
+          <span class="about-tag">Vocal biomarkers</span>
+          <span class="about-tag">Clinical ML</span>
+          <span class="about-tag blue">On-device DSP</span>
+          <span class="about-tag blue">Federated learning</span>
+          <span class="about-tag blue">Android / Kotlin</span>
+        </div>
+
+        <div class="about-links">
+          <a href="mailto:baran.martyna04@gmail.com" class="about-link primary">
+            <span class="about-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>baran.martyna04@gmail.com
+          </a>
+          <a href="https://github.com/martynabaran" target="_blank" rel="noopener" class="about-link">
+            <span class="about-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2A11.5 11.5 0 0 1 12 5.8c1 0 2 .1 3 .4 2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span>GitHub Profile
+          </a>
+          <a href="https://linkedin.com/in/martynabaran" target="_blank" rel="noopener" class="about-link">
+            <span class="about-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg></span>LinkedIn
+          </a>
+        </div>
+        <p class="about-note">
+          <strong>Note on the source code:</strong> CardioVoice's source code and trained models are kept private - they fall under the data-protection terms of the clinical study and the inter-institutional data-sharing agreement currently being finalised between the participating universities. The GitHub link above points to my general profile.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="contact">
+  <h2>Ready to give voice to<br/><span style="background:linear-gradient(90deg,var(--red),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">cardiac research?</span></h2>
+  <p>This project is part of my ongoing research into voice and multimodal biomarkers for cardiovascular and neurological conditions. If you're a researcher, clinician or fellow builder working on adjacent problems - I'd love to hear from you.</p>
+  <div class="cta-actions">
+    <a href="mailto:baran.martyna04@gmail.com" class="btn-primary">Get in Touch</a>
+    <a href="#how-it-works" class="btn-ghost">Explore the Science →</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="logo" style="font-size:1rem;">
+    <div class="logo-icon" style="width:28px;height:28px;font-size:.9rem;">♥</div>
+    CardioVoice
+  </div>
+  <span>Research collaboration: SUM × AGH Kraków &mdash; Not a medical device.</span>
+  <span>Built by Martyna Baran &middot; Android &middot; Kotlin &middot; Jetpack Compose</span>
+</footer>
+
+<!-- ── SCROLL OBSERVER ── -->
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
